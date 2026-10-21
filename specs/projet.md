@@ -25,6 +25,8 @@ Deuxième skill de la série d'outillage du workflow de concours d'architecture 
 
 **Entrée** : une image scannée (PDF ou image) d'un seul dessin architectural à main levée, dessiné à une échelle conventionnelle (1/1000, 1/500, 1/200, ou 1/100) sur papier A3, A4 ou A5 — ou, pour l'entraînement, la photo/capture d'un plan existant. L'utilisateur précise à l'invocation : le type de dessin (plan / coupe / façade), l'échelle (si connue), le dossier du concours où enregistrer le résultat, et le nom du fichier de sortie.
 
+**Entrée PDF vectoriel** : si le PDF est un export de logiciel de CAO (créateur AutoCAD, traits vectoriels, texte éclaté en traits), le skill **extrait directement la géométrie du fichier** au lieu de la retracer depuis une image : classes de trait par stylo (épaisseur, couleur), textes relus par gabarits de glyphes et par les annotations du PDF, échelle calée sur les cotes lues. Il vérifie avant livraison que (1) **chaque trait du PDF est retrouvé dans le DXF** (couverture ≥ 99 % hors symboles volontairement remplacés par des blocs ou du texte) et (2) **chaque cote lue égale la longueur mesurée de sa ligne de cote** (±3 cm) ; un écart est signalé, jamais corrigé en silence. Les annotations manuscrites (gribouillis, flèches) ne sont pas converties : elles sont signalées pour confirmation.
+
 **Conventions de trait à reconnaître** (constantes pour tous les dessins) :
 - Trait fort → murs (structure).
 - Trait moyen → menuiserie (portes, fenêtres).
